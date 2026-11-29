@@ -2,8 +2,6 @@
 
 Peut-on repérer automatiquement un avis négatif et comprendre ce qui a déplu au client ? Ce projet répond à ces deux questions à partir de **1 848 avis annotés en français**. Sur les **370 avis réservés au test**, le classifieur obtient un **F1 macro de 0,875**.
 
-**Contribution de Yanis Thollet** · J’ai écrit le notebook et réalisé l’ensemble de l’analyse, du prétraitement des textes à l’évaluation du classifieur et à l’interprétation des thèmes.
-
 [Consulter le notebook et ses résultats](./script.ipynb)
 
 ## Prédire le sentiment d’un avis
