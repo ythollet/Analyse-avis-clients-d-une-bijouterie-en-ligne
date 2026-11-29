@@ -1,8 +1,10 @@
 # Analyse des avis clients d’une bijouterie en ligne
 
-Peut-on repérer automatiquement un avis négatif et comprendre ce qui a déplu au client ? Ce projet répond à ces deux questions à partir de **1 848 avis annotés en français**. Sur les **370 avis réservés au test**, le classifieur obtient un **F1 macro de 0,88**.
+Peut-on repérer automatiquement un avis négatif et comprendre ce qui a déplu au client ? Ce projet répond à ces deux questions à partir de **1 848 avis annotés en français**. Sur les **370 avis réservés au test**, le classifieur obtient un **F1 macro de 0,875**.
 
-**Réalisation technique — Yanis Thollet.** Dans le cadre de ce projet universitaire de groupe, j’ai réalisé en autonomie la préparation des textes, l’entraînement et l’évaluation du classifieur, ainsi que l’analyse des thèmes.
+**Réalisation individuelle · Yanis Thollet**
+
+Le sujet a été attribué à un groupe universitaire. J’ai réalisé seul l’intégralité de l’analyse, de la préparation des textes à l’interprétation des résultats, et écrit le notebook.
 
 [Consulter le notebook et ses résultats](./script.ipynb)
 
@@ -10,7 +12,7 @@ Peut-on repérer automatiquement un avis négatif et comprendre ce qui a déplu 
 
 Le modèle utilise le corps de l’avis. Les textes sont lemmatisés avec spaCy en conservant les négations, qui changent le sens d’expressions comme « pas reçu ». Un pipeline scikit-learn combine une représentation TF-IDF des mots et des paires de mots avec une régression logistique.
 
-Le découpage réserve 80 % des avis à l’entraînement et 20 % au test. Les hyperparamètres sont sélectionnés sur l’entraînement par validation croisée à cinq plis, selon le F1 macro. Cette métrique donne le même poids aux avis positifs et négatifs.
+Le découpage réserve 80 % des avis à l’entraînement et 20 % au test. Le notebook utilise une validation croisée à cinq plis sur l’entraînement avec une seule configuration d’hyperparamètres. Le score annoncé ci-dessus est calculé sur le jeu de test. Le F1 macro donne le même poids aux avis positifs et négatifs.
 
 | Classe | Avis de test | Précision | Rappel | F1 |
 | --- | ---: | ---: | ---: | ---: |
